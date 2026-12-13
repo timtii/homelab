@@ -1,0 +1,5 @@
+# Raw host snapshot: contains real IPs/MACs, never commit
+_input/
+
+# Local render output
+.mermaid-out/
