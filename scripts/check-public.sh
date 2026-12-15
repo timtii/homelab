@@ -88,7 +88,7 @@ fi
 # author/committer e-mail is not a GitHub noreply address.
 if git rev-parse --verify HEAD >/dev/null 2>&1; then
   n=$(git log --all --format='%ae%n%ce' | sort -u | grep -vcE '@users\.noreply\.github\.com$' || true)
-  [ "$n" -gt 0 ] && printf '\033[33mWARNING: %s commit e-mail address(es) are not GitHub noreply addresses (see REVIEW.md before pushing)\033[0m\n' "$n"
+  [ "$n" -gt 0 ] && printf '\033[33mWARNING: %s commit e-mail address(es) are not GitHub noreply addresses (rewrite author/committer before pushing)\033[0m\n' "$n"
 fi
 
 [ $fail -eq 0 ] && echo "OK: nothing sensitive found" || red "FAILED: fix the findings above"
